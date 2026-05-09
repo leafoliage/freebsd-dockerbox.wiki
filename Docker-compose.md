@@ -14,7 +14,7 @@ pkg install docker-compose
 Use [awesome-compose/nextcloud-redis-mariadb](https://github.com/docker/awesome-compose/blob/master/nextcloud-redis-mariadb/compose.yaml) as example. Start this docker compose.
 
 ```
-docker-compose -H tcp://10.0.0.1:2375 up -d
+docker compose -H tcp://10.0.0.1:2375 up -d
 ```
 
 Port forward with `socat` if you want to access it on host.
