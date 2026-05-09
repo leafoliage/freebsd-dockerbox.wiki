@@ -69,6 +69,13 @@ Resize docker data storage.
 dockerbox resize 1G
 ```
 
+Access dockerbox console with dockerbox built in `console` command or `ssh`.
+
+```sh
+dockerbox console
+ssh dockerbox@10.0.0.1
+```
+
 > Currently only extending storage is supported.
 
 Log is at `/var/log/dockerbox.log`
