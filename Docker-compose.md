@@ -3,13 +3,13 @@
 
 Install docker compose.
 
-> [!IMPORTANT]
-> There is a recent update to `docker-compose` port.
-> Please make sure the "**latest**" package repository is used instead of quarterly. Check with `pkg -vv`.
-
 ```
 pkg install docker-compose
 ```
+
+> [!IMPORTANT]
+> There is a recent update to `docker-compose` port.
+> Please make sure the "**latest**" package repository is used instead of quarterly. Check with `pkg -vv`.
 
 Use [awesome-compose/nextcloud-redis-mariadb](https://github.com/docker/awesome-compose/blob/master/nextcloud-redis-mariadb/compose.yaml) as example. Start this docker compose.
 
