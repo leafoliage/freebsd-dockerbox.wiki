@@ -1,6 +1,4 @@
-## Quickstart
-
-### Install from source
+## Install from source
 
 To install from source, clone this repository and run `make install`.
 
@@ -40,11 +38,11 @@ Run docker command with remote docker specified.
 docker -H 10.0.0.1:2375 run hello-world
 ```
 
-### Install from port
+## Install from port
 
 See [freebsd-dockerbox-port Quickstart](https://github.com/leafoliage/freebsd-dockerbox-port#quickstart).
 
-### Usage
+## Usage
 
 Starting dockerbox.
 
