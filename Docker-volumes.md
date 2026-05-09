@@ -1,0 +1,1 @@
+Docker volumes are managed by docker in dockerbox, so they can be normally used.
