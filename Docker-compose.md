@@ -29,5 +29,5 @@ If building docker container is involved during `docker-compose up`, it is recom
 
 ```
 export DOCKER_HOST=tcp://10.0.0.1:2375
-docker-compose up -d
+docker compose up -d
 ```
