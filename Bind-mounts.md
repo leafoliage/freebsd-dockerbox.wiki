@@ -24,4 +24,4 @@ tar -c -f - "$1" | docker -H 10.0.0.1:2375 cp - "$2"
 ./dockerbox-cp /path/to/dir nginx:/usr/share/nginx/html/
 ```
 
-Alternatively, `scp` files/directories into dockerbox to be bind-mount.
+Alternatively, `scp` files/directories into dockerbox to bind-mount.
