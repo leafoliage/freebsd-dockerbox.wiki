@@ -1,27 +1,21 @@
-Dockerbox doesn't support bind mounting from host into dockerbox's docker container.
+Dockerbox supports docker bind mount with a 9p shared folder. Remote Docker hosts treat the bind mount source as their own local path rather than the client's path. The 9p folder `/dockerbox` is shared into dockerbox to expose client paths — in our case, the FreeBSD host's filesystem. Inside dockerbox it's mounted at `/host`, so bind mount requests must specify their source as a path under `/host`.
 
-To make host files/directories accessible to containers, use `docker cp`.
+Dockerbox provides helper commands `mount` and `umount` for client path exposing.
 
-```sh
-docker -H 10.0.0.1:2375 cp -r /path/to/file nginx:/usr/share/nginx/html/
-```
-
-Note that `docker cp` is incompatible with FreeBSD directories, so manually tarring the directory is requried.
+`dockerbox mount SRC TARGET` to mount local path into dockerbox. The provided TARGET path would be prepended with `/dockerbox`.
 
 ```sh
-tar -c -f - /path/to/dir | docker -H 10.0.0.1:2375 cp - nginx:/usr/share/nginx/html/
+dockerbox mount ./app /app
 ```
 
-Here is a helper script for copying directory.
+`dockerbox umount TARGET` to umount local path. The provided TARGET path would be prepended with `/dockerbox`.
 
 ```sh
-#!/bin/sh
-[ -z "$2" ] && echo "Usage: $0 SRC_PATH CONTAINER_DST_PATH" && exit 1
-tar -c -f - "$1" | docker -H 10.0.0.1:2375 cp - "$2"
+dockerbox umount /app
 ```
+
+Specify bind mount source as a path under `/host`.
 
 ```sh
-./dockerbox-cp /path/to/dir nginx:/usr/share/nginx/html/
+docker run -v /host/app:/app -d IMAGE
 ```
-
-Alternatively, `scp` files/directories into dockerbox to bind-mount.
