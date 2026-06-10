@@ -53,9 +53,13 @@ service dockerbox start
 Setup docker context for dockerbox.
 
 ```sh
+# Choose either tcp or ssh
+docker context create dockerbox --docker "host=tcp://10.0.0.1:2375"
 docker context create dockerbox --docker "host=ssh://dockerbox@10.0.0.1"
 docker context use dockerbox
 ```
+
+> Username and password are both "dockerbox".
 
 Altervatively, for one-shot use.
 
