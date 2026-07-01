@@ -6,12 +6,15 @@ Dockerbox provides helper commands `mount` and `umount` for client path exposing
 
 ```sh
 dockerbox mount ./app /app
+# /real/path/app mounted at /dockerbox/app
+# In dockerbox's view, /host/app
 ```
 
 `dockerbox umount TARGET` to umount local path. The provided TARGET path would be prepended with `/dockerbox`.
 
 ```sh
 dockerbox umount /app
+# umount /dockerbox/app on host
 ```
 
 Specify bind mount source as a path under `/host`.
@@ -19,3 +22,6 @@ Specify bind mount source as a path under `/host`.
 ```sh
 docker run -v /host/app:/app -d IMAGE
 ```
+
+> [!IMPORTANT]  
+> Stopping dockerbox automatically unmounts all mountpoint under `/dockerbox`, but dockerbox doesn't re-mount them during restart. Please manually re-mount them. 
