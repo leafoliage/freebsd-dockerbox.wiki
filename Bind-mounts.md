@@ -25,3 +25,12 @@ docker run -v /host/app:/app -d IMAGE
 
 > [!IMPORTANT]  
 > Stopping dockerbox automatically unmounts all mountpoint under `/dockerbox`, but dockerbox doesn't re-mount them during restart. Please manually re-mount them. 
+
+The shared folder is configurable. Alternatively, you can configure dockerbox to share a commonly used folder to avoid `dockerbox mount` command.
+
+```sh
+# /usr/local/etc/dockerbox/dockerbox.conf
+shared_folder=/home
+```
+
+For example, `/home/user/dirA` on host would appear as `/host/user/dirA` in dockerbox. Specify `/host/user/dirA` as source path for `-v` flag.
